@@ -2,8 +2,8 @@
 
 [assembly: AssemblyCompany("Antony Corbett | DavidIQ")]
 [assembly: AssemblyProduct("JWLMerge")]
-[assembly: AssemblyCopyright("Copyright © 2019, 2023, 2024, 2025, 2026")]
+[assembly: AssemblyCopyright("Copyright © 2019, 2023-2027")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-[assembly: AssemblyVersion("2.5.0.0")]
+[assembly: AssemblyVersion("3.0.0.0")]
