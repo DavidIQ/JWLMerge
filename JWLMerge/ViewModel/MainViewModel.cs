@@ -691,27 +691,22 @@ internal sealed class MainViewModel : ObservableObject
             PrepareForMerge();
             try
             {
-                var schemaFilePath = GetSuitableFilePathForSchema();
-
-                if (!string.IsNullOrEmpty(schemaFilePath))
-                {
-                    var mergedFile = _backupFileService.Merge(Files.Select(x => x.BackupFile).ToArray());
-                    _backupFileService.WriteNewBackup(mergedFile, destPath, schemaFilePath, Files.Select(x => x.FilePath));
-                    _snackbarService.Enqueue(
-                        "Merged successfully",
-                        "Open Merged File",
-                        _ =>
+                var mergedFile = _backupFileService.Merge(Files.Select(x => x.BackupFile).ToArray());
+                _backupFileService.WriteNewBackup(mergedFile, destPath, mergedFile.FilePath, Files.Select(x => x.FilePath));
+                _snackbarService.Enqueue(
+                    "Merged successfully",
+                    "Open Merged File",
+                    _ =>
+                    {
+                        if (!string.IsNullOrEmpty(destPath))
                         {
-                            if (mergedFile is not null && !string.IsNullOrEmpty(destPath))
-                            {
-                                Process.Start(new ProcessStartInfo(destPath) { UseShellExecute = true });
-                            }
-                        },
-                        null,
-                        false,
-                        false,
-                        TimeSpan.FromSeconds(30));
-                }
+                            Process.Start(new ProcessStartInfo(destPath) { UseShellExecute = true });
+                        }
+                    },
+                    null,
+                    false,
+                    false,
+                    TimeSpan.FromSeconds(30));
             }
             catch (UnauthorizedAccessException ex)
             {
@@ -757,19 +752,6 @@ internal sealed class MainViewModel : ObservableObject
                 file.BackupFile = _backupFileService.Load(file.FilePath);
             }
         });
-    }
-
-    private string? GetSuitableFilePathForSchema()
-    {
-        foreach (var file in Files)
-        {
-            if (File.Exists(file.FilePath))
-            {
-                return file.FilePath;
-            }
-        }
-
-        return null;
     }
 
     private void RemoveCard(string? filePath)

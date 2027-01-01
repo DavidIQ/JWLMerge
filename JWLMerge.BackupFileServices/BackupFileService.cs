@@ -23,7 +23,7 @@ namespace JWLMerge.BackupFileServices;
 
 public sealed class BackupFileService : IBackupFileService
 {
-    private const int ManifestVersionSupported = 1;
+    private const int ManifestVersionSupported = 2;
     private const int DatabaseVersionSupported = 16;
     private const string ManifestEntryName = "manifest.json";
     private const string DatabaseEntryName = "userData.db";
@@ -413,12 +413,11 @@ public sealed class BackupFileService : IBackupFileService
             Clean(file);
         }
 
-        // just pick the first manifest as the basis for the 
-        // manifest in the final merged file...
-        var newManifest = UpdateManifest(files.First().Manifest);
+        var schemaSource = GetSchemaSource(files);
+        var newManifest = UpdateManifest(schemaSource.Manifest);
 
         var mergedDatabase = MergeDatabases(files);
-        return new BackupFile(newManifest, mergedDatabase, "unknown.jwlibrary");
+        return new BackupFile(newManifest, mergedDatabase, schemaSource.FilePath);
     }
 
     /// <inheritdoc />
@@ -440,12 +439,11 @@ public sealed class BackupFileService : IBackupFileService
             originals.Add(backupFile);
         }
 
-        // just pick the first manifest as the basis for the 
-        // manifest in the final merged file...
-        var newManifest = UpdateManifest(originals[0].Manifest);
+        var schemaSource = GetSchemaSource(originals);
+        var newManifest = UpdateManifest(schemaSource.Manifest);
 
         var mergedDatabase = MergeDatabases(originals);
-        return new BackupFile(newManifest, mergedDatabase, "unknown.jwlibrary");
+        return new BackupFile(newManifest, mergedDatabase, schemaSource.FilePath);
     }
 
     /// <inheritdoc />
@@ -490,7 +488,7 @@ public sealed class BackupFileService : IBackupFileService
 
     private static bool SupportDatabaseVersion(int version) => version <= DatabaseVersionSupported;
 
-    private static bool SupportManifestVersion(int version) => version == ManifestVersionSupported;
+    private static bool SupportManifestVersion(int version) => version >= 1 && version <= ManifestVersionSupported;
 
     private static string CreateTemporaryDatabaseFile(
         Database backupDatabase,
@@ -613,6 +611,14 @@ public sealed class BackupFileService : IBackupFileService
         }
 
         database.UserMarks.RemoveAll(x => userMarksToRemove.Contains(x.UserMarkId));
+    }
+
+    private static BackupFile GetSchemaSource(IEnumerable<BackupFile> backups)
+    {
+        return backups
+            .OrderByDescending(x => x.Manifest.UserDataBackup.SchemaVersion)
+            .ThenByDescending(x => x.Database.SchemaChangeCounter)
+            .First();
     }
 
     private Database MergeDatabases(IEnumerable<BackupFile> jwlibraryFiles)

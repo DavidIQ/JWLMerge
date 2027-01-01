@@ -24,7 +24,7 @@ internal sealed class MainApp
 
         var backup = backupFileService.Merge(args.BackupFiles);
         string outputFileName = args.OutputFilePath ?? $"{backup.Manifest.Name}.jwlibrary";
-        backupFileService.WriteNewBackup(backup, outputFileName, args.BackupFiles[0], args.BackupFiles);
+        backupFileService.WriteNewBackup(backup, outputFileName, backup.FilePath, args.BackupFiles);
 
         var logMessage = $"{args.BackupFiles.Length} backup files merged to {outputFileName}";
         Log.Logger.Information(logMessage);

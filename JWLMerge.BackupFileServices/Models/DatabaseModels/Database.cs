@@ -45,6 +45,11 @@ public class Database
 
     public LastModified LastModified { get; } = new();
 
+    /// <summary>
+    /// SQLite's schema change counter (PRAGMA schema_version), distinct from the application schema version.
+    /// </summary>
+    public int SchemaChangeCounter { get; set; }
+
     public List<Location> Locations { get; } = [];
 
     public List<Note> Notes { get; } = [];
@@ -83,6 +88,7 @@ public class Database
     public void InitBlank()
     {
         LastModified.Reset();
+        SchemaChangeCounter = 0;
         Locations.Clear();
         Notes.Clear();
         InputFields.Clear();

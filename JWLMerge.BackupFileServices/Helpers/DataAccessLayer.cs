@@ -67,6 +67,12 @@ internal sealed class DataAccessLayer(string databaseFilePath)
 
         result.InitBlank();
 
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "PRAGMA schema_version";
+            result.SchemaChangeCounter = Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture);
+        }
+
         result.LastModified.TimeLastModified = ReadAllRows(connection, ReadLastModified).FirstOrDefault()?.TimeLastModified;
         result.Locations.AddRange(ReadAllRows(connection, ReadLocation));
         result.Notes.AddRange(ReadAllRows(connection, ReadNote));
