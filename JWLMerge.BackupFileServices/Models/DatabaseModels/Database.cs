@@ -91,6 +91,15 @@ public class Database
         BlockRanges.Clear();
         Bookmarks.Clear();
         UserMarks.Clear();
+        IndependentMedias.Clear();
+        PlaylistItems.Clear();
+        PlaylistItemIndependentMediaMaps.Clear();
+        PlaylistItemLocationMaps.Clear();
+        PlaylistItemMarkers.Clear();
+        PlaylistItemMarkerBibleVerseMaps.Clear();
+        PlaylistItemMarkerParagraphMaps.Clear();
+        _bookmarkSlots.Clear();
+        ReinitializeIndexes();
     }
 
     public void CheckValidity()

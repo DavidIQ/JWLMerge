@@ -925,7 +925,9 @@ internal sealed class MainViewModel : ObservableObject
             {
                 await Task.Delay(2000).ConfigureAwait(true);
 
-                var latestVersion = await Task.Run(() => VersionDetection.GetLatestReleaseVersion(_latestReleaseUrl)).ConfigureAwait(true);
+                var latestVersion = await VersionDetection
+                    .GetLatestReleaseVersionAsync(_latestReleaseUrl)
+                    .ConfigureAwait(true);
                 if (latestVersion != null && VersionDetection.GetCurrentVersion().CompareTo(latestVersion) < 0)
                 {
                     // there is a new version....

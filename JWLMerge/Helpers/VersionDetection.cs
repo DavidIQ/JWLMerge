@@ -1,40 +1,56 @@
 ﻿using System;
-using System.Linq;
 using System.Net.Http;
 using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using Serilog;
 
 namespace JWLMerge.Helpers;
 
 internal static class VersionDetection
 {
-    public static Version? GetLatestReleaseVersion(string latestReleaseUrl)
-    {
-        string? version = null;
+    private static readonly HttpClient HttpClient = new();
 
+    public static async Task<Version?> GetLatestReleaseVersionAsync(
+        string latestReleaseUrl,
+        CancellationToken cancellationToken = default)
+    {
         try
         {
-            using var client = new HttpClient();
-            var response = client.GetAsync(new Uri(latestReleaseUrl)).Result;
-            if (response.IsSuccessStatusCode)
+            using var response = await HttpClient
+                .GetAsync(new Uri(latestReleaseUrl), cancellationToken)
+                .ConfigureAwait(false);
+
+            if (!response.IsSuccessStatusCode)
             {
-                var latestVersionUri = response.RequestMessage?.RequestUri;
-                if (latestVersionUri != null)
-                {
-                    var segments = latestVersionUri.Segments;
-                    if (segments.Length != 0)
-                    {
-                        version = segments[^1].Replace("v", "");
-                    }
-                }
+                return null;
             }
+
+            var latestVersionUri = response.RequestMessage?.RequestUri;
+            if (latestVersionUri == null)
+            {
+                return null;
+            }
+
+            var segment = latestVersionUri.Segments.Length == 0
+                ? string.Empty
+                : latestVersionUri.Segments[^1].Trim().Trim('/');
+
+            var versionText = segment.StartsWith('v')
+                ? segment[1..]
+                : segment;
+
+            return Version.TryParse(versionText, out var version) ? version : null;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
         }
         catch (Exception ex)
         {
             Log.Logger.Error(ex, "Getting latest release version");
+            return null;
         }
-
-        return !string.IsNullOrWhiteSpace(version) ? new Version(version) : null;
     }
 
     public static Version GetCurrentVersion()
