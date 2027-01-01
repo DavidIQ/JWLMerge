@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #18332f;
+  background: #f1f5f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #18332f;
+  --muted: #5d716c;
+  --accent: #176e59;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  background: radial-gradient(ellipse at top, #e5efe9 0, #f4f7f4 55%, #f7f8f6 100%);
+}
+
+.site-shell { width: min(100%, 760px); margin: 0 auto; }
+
+.merge-card {
+  padding: clamp(24px, 6vw, 52px);
+  border: 1px solid #e0e8e2;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 65px rgb(31 65 53 / 9%);
+}
+
+.page-header { display: flex; align-items: center; gap: 18px; }
+.page-header img { flex: 0 0 auto; border-radius: 14px; }
+.eyebrow { margin: 0 0 4px; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+h1 { margin: 0; color: var(--ink); font-size: clamp(1.55rem, 5vw, 2.25rem); line-height: 1.15; letter-spacing: -.04em; }
+.intro { margin: 26px 0 30px; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
+code { padding: 2px 6px; border-radius: 5px; background: #edf3ef; color: #215a4a; }
+
+form { display: grid; gap: 12px; }
+label { font-weight: 700; }
+input[type="file"] { width: 100%; padding: 16px; border: 1px dashed #9ab5a5; border-radius: 12px; background: #f7faf8; color: var(--muted); }
+input[type="file"]:focus-visible, button:focus-visible { outline: 3px solid #84bdac; outline-offset: 3px; }
+.help-text { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.file-list { display: grid; gap: 6px; margin: 4px 0; padding-left: 20px; color: var(--muted); overflow-wrap: anywhere; }
+button { min-height: 50px; border: 0; border-radius: 10px; background: var(--accent); color: white; font: inherit; font-weight: 700; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+button:hover:not(:disabled) { transform: translateY(-1px); background: #105844; }
+button:disabled { background: #9aada5; cursor: not-allowed; }
+.form-actions { display: flex; gap: 12px; margin-top: 6px; }
+.form-actions button { flex: 1; }
+button.reset-button { border: 1px solid #b7c8bf; background: #fff; color: #355b4e; }
+button.reset-button:hover:not(:disabled) { background: #f0f6f2; }
+.merge-progress { display: grid; gap: 7px; margin: 5px 0; }
+.merge-progress[hidden] { display: none; }
+progress { width: 100%; height: 12px; overflow: hidden; border: 0; border-radius: 999px; appearance: none; }
+progress::-webkit-progress-bar { border-radius: 999px; background: #e5eee8; }
+progress::-webkit-progress-value { border-radius: 999px; background: var(--accent); transition: width .2s ease; }
+progress::-moz-progress-bar { border-radius: 999px; background: var(--accent); }
+progress:not([value]) { background: linear-gradient(90deg, #e5eee8 0%, #176e59 45%, #e5eee8 90%); background-size: 200% 100%; animation: progress-indeterminate 1.5s linear infinite; }
+.progress-label { margin: 0; color: var(--muted); font-size: .9rem; }
+@keyframes progress-indeterminate { to { background-position: -200% 0; } }
+.status { min-height: 1.5em; margin: 2px 0 0; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; font-style: italic; }
+.status[data-kind="error"] { color: #a63030; }
+.privacy-note { display: grid; gap: 4px; margin-top: 28px; padding: 15px 17px; border-radius: 10px; background: #f2f7f3; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.privacy-note strong { color: var(--ink); }
+.site-footer { padding: 22px 10px 0; color: #75857f; font-size: .82rem; line-height: 1.5; }
+.site-footer nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-footer a { display: inline-flex; align-items: center; gap: 7px; color: #356b5c; text-decoration: none; }
+.site-footer a:hover { color: #174b3e; text-decoration: underline; }
+.github-link svg { display: block; }
+
+@media (max-width: 520px) {
+  body { padding: 20px 12px; }
+  .merge-card { border-radius: 17px; }
+  .page-header { align-items: flex-start; gap: 12px; }
+  .page-header img { width: 44px; height: 44px; }
+  .form-actions { flex-direction: column; }
+  .site-footer nav { gap: 12px; }
+}

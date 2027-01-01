@@ -1,0 +1,45 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Merge JW Library backups";
+}
+
+<main class="merge-card">
+    <header class="page-header">
+        <img src="~/favicon.ico" alt="" width="56" height="56" />
+        <div>
+            <p class="eyebrow">JWLMerge</p>
+            <h1>Merge your JW Library backups</h1>
+        </div>
+    </header>
+
+    <p class="intro">Browse for and select two <code>.jwlibrary</code> backups. Their study notes, highlights, bookmarks, tags, and playlists will be combined into one backup.</p>
+
+    <form id="merge-form" method="post" enctype="multipart/form-data" asp-page-handler="Merge">
+        @Html.AntiForgeryToken()
+        <label for="backup-file-1">Backup file 1</label>
+        <input id="backup-file-1" name="files" type="file" accept=".jwlibrary" required aria-describedby="upload-help" />
+        <label for="backup-file-2">Backup file 2</label>
+        <input id="backup-file-2" name="files" type="file" accept=".jwlibrary" required aria-describedby="upload-help" />
+        <p id="upload-help" class="help-text">Choose one file in each selector. Each can be up to 512 MiB; the combined request limit is about 1 GiB.</p>
+        <ul id="selected-files" class="file-list" aria-live="polite"></ul>
+        <div id="merge-progress" class="merge-progress" hidden>
+            <progress id="progress-bar" max="100" value="0" aria-label="Upload progress"></progress>
+            <p id="progress-label" class="progress-label" aria-live="polite"></p>
+        </div>
+        <div class="form-actions">
+            <button id="merge-button" type="submit" disabled>Merge and download</button>
+            <button id="reset-button" class="reset-button" type="reset">Reset</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="privacy-note">
+        <strong>Your backups stay temporary.</strong>
+        <span>Files are streamed to a per-request temporary folder and removed after the download completes.</span>
+    </aside>
+</main>
+
+@section Scripts {
+    <script src="~/js/merge.js" asp-append-version="true" defer></script>
+}

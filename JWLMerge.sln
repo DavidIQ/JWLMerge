@@ -31,6 +31,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JWLMerge.ExcelServices", "J
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JWLMerge.ImportExportServices", "JWLMerge.ImportExportServices\JWLMerge.ImportExportServices.csproj", "{97033B43-B1CE-48EB-B022-05BFD156AB47}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JWLMerge.Web", "JWLMerge.Web\JWLMerge.Web.csproj", "{BE352DE2-392D-4F19-8950-F3BEBF4C9362}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -113,6 +115,18 @@ Global
 		{97033B43-B1CE-48EB-B022-05BFD156AB47}.Release|x64.Build.0 = Release|Any CPU
 		{97033B43-B1CE-48EB-B022-05BFD156AB47}.Release|x86.ActiveCfg = Release|Any CPU
 		{97033B43-B1CE-48EB-B022-05BFD156AB47}.Release|x86.Build.0 = Release|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Debug|x64.Build.0 = Debug|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Debug|x86.Build.0 = Debug|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Release|x64.ActiveCfg = Release|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Release|x64.Build.0 = Release|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Release|x86.ActiveCfg = Release|Any CPU
+		{BE352DE2-392D-4F19-8950-F3BEBF4C9362}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
