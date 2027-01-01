@@ -18,7 +18,6 @@ public sealed class IndexModel(ILogger<IndexModel> logger) : PageModel
     {
     }
 
-    [RequestSizeLimit(UploadLimits.MaximumRequestBytes)]
     public async Task<IActionResult> OnPostMergeAsync(CancellationToken cancellationToken)
     {
         if (Request.ContentType is not { } requestContentType ||
@@ -74,17 +73,17 @@ public sealed class IndexModel(ILogger<IndexModel> logger) : PageModel
         }
         catch (DbException ex)
         {
-            logger.LogInformation(ex, "Rejected an unreadable backup database");
+            IndexModelLog.RejectedUnreadableBackupDatabase(logger, ex);
             return BadRequest(new { error = "One of the selected files does not contain a readable JW Library database." });
         }
         catch (JsonException ex)
         {
-            logger.LogInformation(ex, "Rejected an invalid backup manifest");
+            IndexModelLog.RejectedInvalidBackupManifest(logger, ex);
             return BadRequest(new { error = "One of the selected files has an invalid JW Library manifest." });
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Could not merge uploaded JW Library backups");
+            IndexModelLog.MergeFailed(logger, ex);
             return StatusCode(StatusCodes.Status500InternalServerError, new { error = "The backups could not be merged. Please try again or contact us." });
         }
         finally
@@ -177,7 +176,7 @@ public sealed class IndexModel(ILogger<IndexModel> logger) : PageModel
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            logger.LogError(ex, "Could not remove temporary upload directory {WorkingDirectory}", workingDirectory);
+            IndexModelLog.TemporaryDirectoryCleanupFailed(logger, ex, workingDirectory);
         }
 
         return Task.CompletedTask;
@@ -186,4 +185,19 @@ public sealed class IndexModel(ILogger<IndexModel> logger) : PageModel
     private sealed class UploadTooLargeException(string message) : Exception(message);
 
     private sealed class UploadValidationException(string message) : Exception(message);
+}
+
+internal static partial class IndexModelLog
+{
+    [LoggerMessage(Level = LogLevel.Information, Message = "Rejected an unreadable backup database")]
+    internal static partial void RejectedUnreadableBackupDatabase(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Rejected an invalid backup manifest")]
+    internal static partial void RejectedInvalidBackupManifest(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Could not merge uploaded JW Library backups")]
+    internal static partial void MergeFailed(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Could not remove temporary upload directory {WorkingDirectory}")]
+    internal static partial void TemporaryDirectoryCleanupFailed(ILogger logger, Exception exception, string workingDirectory);
 }

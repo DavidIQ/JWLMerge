@@ -2,16 +2,22 @@
 
 ASP.NET Core Razor Pages frontend for merging two JW Library `.jwlibrary` backups. The web app calls `JWLMerge.BackupFileServices` directly; it does not launch the CLI.
 
-## Build and run
+## Build, publish, and run
 
-From the repository root:
+Build and run locally from the repository root:
 
 ```powershell
-dotnet build .\JWLMerge.Web\JWLMerge.Web.csproj
+dotnet build .\JWLMerge.sln -c Release
 dotnet run --project .\JWLMerge.Web\JWLMerge.Web.csproj
 ```
 
-Open the local URL printed by `dotnet run`.
+The `FolderProfile` publish profile is configured for repeatable Release publishing to `JWLMerge.Web\bin\Release\net10.0\publish\`. In Visual Studio, right-click **JWLMerge.Web**, choose **Publish**, select the **FolderProfile** profile, then click **Publish** whenever you want to rebuild the deployment folder. From PowerShell, rerun it with:
+
+```powershell
+dotnet publish .\JWLMerge.Web\JWLMerge.Web.csproj -p:PublishProfile=FolderProfile
+```
+
+Copy the published folder to the web host and run `JWLMerge.Web.exe` or `dotnet JWLMerge.Web.dll` as appropriate. For IIS, install the .NET 10 Hosting Bundle and point the site to the published folder. Configure HTTPS and trusted access controls before exposing the app; backups can contain private study data and the project does not add authentication.
 
 ## Upload handling
 
